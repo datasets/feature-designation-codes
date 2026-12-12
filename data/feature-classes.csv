@@ -1,0 +1,10 @@
+feature_class,feature_class_name,codes
+A,Administrative Region,25
+H,Hydrographic,137
+L,Area,48
+P,Populated Place,19
+R,Streets/Highways/Roads,23
+S,Spot Features,271
+T,Hypsographic,98
+U,Undersea,72
+V,Vegetation,18

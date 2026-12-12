@@ -1,0 +1,198 @@
+{
+  "name": "feature-designation-codes",
+  "title": "Feature Designation Codes (NGA, GeoNames and IATI)",
+  "description": "The codes place-name databases use to say what kind of place a name refers to: PPLC for a capital city, MT for a mountain, MNAU for a gold mine. 711 codes in nine feature classes from the US National Geospatial-Intelligence Agency's list, as IATI publishes it, joined with GeoNames' closely matching list.",
+  "status": "enriched",
+  "version": "2026.12.0",
+  "keywords": [
+    "feature designation codes",
+    "feature codes",
+    "NGA GNS feature designation",
+    "GeoNames feature codes",
+    "IATI location type codelist",
+    "PPL PPLC ADM1 codes",
+    "place type codes",
+    "gazetteer feature classes",
+    "geographic feature types",
+    "populated place codes"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "CC BY 4.0, as GeoNames requires (\"This work is licensed under a Creative Commons Attribution 4.0 License\"). The codes and definitions come from the NGA GEOnet Names Server: \"There are no licensing requirements or restrictions in place for the use of the GNS data\". IATI's CC BY 4.0 grant excludes descriptions on externally sourced codelists such as LocationType.",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "IATI Standard 2.03, LocationType codelist (replicated from the NGA feature designation codes)",
+      "path": "https://iatistandard.org/en/iati-standard/203/codelists/locationtype/"
+    },
+    {
+      "title": "IATI Standard 2.03, LocationType codelist JSON",
+      "path": "https://iatistandard.org/reference_downloads/203/codelists/downloads/clv3/json/en/LocationType.json"
+    },
+    {
+      "title": "GeoNames, featureCodes_en.txt",
+      "path": "https://download.geonames.org/export/dump/featureCodes_en.txt"
+    },
+    {
+      "title": "NGA GEOnet Names Server (origin of the codes)",
+      "path": "https://geonames.nga.mil/"
+    },
+    {
+      "title": "NGA, US Board on Geographic Names (GNS data: no licensing requirements or restrictions)",
+      "path": "https://www.nga.mil/resources/US_Board_on_Geographic_Names_.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-12"
+  },
+  "resources": [
+    {
+      "path": "data/feature-codes.csv",
+      "name": "feature-codes",
+      "title": "Feature designation codes",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "code",
+            "type": "string",
+            "description": "Feature designation code, 2 to 5 uppercase letters or digits (PPLC, MT, ADM1). Unique across classes."
+          },
+          {
+            "name": "feature_class",
+            "type": "string",
+            "description": "One-letter feature class: A administrative region, H hydrographic, L area, P populated place, R road or railroad, S spot feature, T hypsographic (terrain), U undersea, V vegetation.",
+            "constraints": {
+              "enum": [
+                "A",
+                "H",
+                "L",
+                "P",
+                "R",
+                "S",
+                "T",
+                "U",
+                "V"
+              ]
+            }
+          },
+          {
+            "name": "feature_class_name",
+            "type": "string",
+            "description": "Name of the feature class as IATI gives it."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Short name of the feature type: IATI's (the NGA list) where the code is on it, otherwise GeoNames'."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "description": "Definition of the feature type: IATI's where the code is on its list, otherwise GeoNames'. Blank where neither gives one."
+          },
+          {
+            "name": "in_iati_list",
+            "type": "string",
+            "description": "yes if the code is on IATI's copy of the NGA list (682 codes); no for the 29 codes only GeoNames has.",
+            "constraints": {
+              "enum": [
+                "yes",
+                "no"
+              ]
+            }
+          },
+          {
+            "name": "geonames_name",
+            "type": "string",
+            "description": "Name GeoNames gives the code. Blank for the 27 codes GeoNames does not use. GeoNames drops the word undersea from undersea feature names (U class)."
+          },
+          {
+            "name": "geonames_description",
+            "type": "string",
+            "description": "GeoNames' definition. Blank where GeoNames does not use the code or gives none."
+          }
+        ],
+        "primaryKey": [
+          "code"
+        ]
+      }
+    },
+    {
+      "path": "data/feature-classes.csv",
+      "name": "feature-classes",
+      "title": "Feature classes and how many codes each has",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "feature_class",
+            "type": "string",
+            "description": "One-letter feature class.",
+            "constraints": {
+              "enum": [
+                "A",
+                "H",
+                "L",
+                "P",
+                "R",
+                "S",
+                "T",
+                "U",
+                "V"
+              ]
+            }
+          },
+          {
+            "name": "feature_class_name",
+            "type": "string",
+            "description": "Name of the feature class as IATI gives it."
+          },
+          {
+            "name": "codes",
+            "type": "integer",
+            "description": "Number of codes in the class in feature-codes.csv."
+          }
+        ],
+        "primaryKey": [
+          "feature_class"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "codes-by-class",
+      "title": "Spot features such as buildings, farms and mines take over a third of the codes",
+      "description": "Number of feature designation codes in each feature class: 271 of 711 are spot features, from airports to gold mines; populated places need only 19.",
+      "resourceName": "feature-classes",
+      "specType": "plot",
+      "spec": {
+        "height": 340,
+        "marginLeft": 170,
+        "x": {
+          "grid": true,
+          "label": "Number of codes"
+        },
+        "y": {
+          "label": null
+        },
+        "marks": [
+          {
+            "type": "barX",
+            "x": "codes",
+            "y": "feature_class_name",
+            "fill": "#111827",
+            "sort": "-codes"
+          }
+        ]
+      }
+    }
+  ]
+}
