@@ -189,7 +189,7 @@
             "x": "codes",
             "y": "feature_class_name",
             "fill": "#111827",
-            "sort": "-codes"
+            "sort": "codes"
           }
         ]
       }
